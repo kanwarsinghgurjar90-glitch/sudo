@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>McAfee Support – Call & Chat Assistance</title>
+  <meta name="description" content="Get help with McAfee installation, activation, subscription and account issues. Call or chat with our support team." />
+
+  <style>
+    :root {
+      --brand: #d71920;
+      --brand-dark: #a80f15;
+      --ink: #111827;
+      --dark: #111827;
+      --muted: #6b7280;
+      --light: #f9fafb;
+      --white: #ffffff;
+      --border: #e5e7eb;
+      --shadow: 0 12px 30px rgba(0, 0, 0, 0.08);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html { scroll-behavior: smooth; }
+
+    body {
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", Roboto, Arial, sans-serif;
+      color: var(--dark);
+      background: var(--white);
+      line-height: 1.6;
+    }
+
+    a { text-decoration: none; color: inherit; }
+
+    .container { width: min(1120px, 92%); margin: 0 auto; }
+
+    /* Header */
+    .site-header {
+      position: sticky;
+      top: 0;
+      z-index: 50;
+      background: rgba(255, 255, 255, 0.95);
+      backdrop-filter: blur(12px);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+      padding: 14px 0;
+    }
+
+    /* Brand with logo */
+    .brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 20px;
+      letter-spacing: -0.02em;
+      color: var(--brand);
+    }
+
+    .brand-logo {
+      width: 38px;
+      height: 38px;
+      display: block;
+      filter: drop-shadow(0 4px 10px rgba(215, 25, 32, 0.25));
+    }
+
+    .brand-text {
+      display: inline-flex;
+      align-items: baseline;
+      gap: 6px;
+    }
+
+    .brand-sub {
+      color: var(--dark);
+      font-weight: 500;
+      font-size: 15px;
+      letter-spacing: 0;
+    }
+
+    .nav-links {
+      display: flex;
+      align-items: center;
+      gap: 22px;
+      font-size: 14px;
+      color: var(--muted);
+    }
+
+    .nav-links a:hover { color: var(--brand); }
+    .nav-cta { display: flex; gap: 10px; }
+
+    .btn {
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 8px;
+      padding: 12px 18px;
+      border-radius: 999px;
+      font-weight: 700;
+      font-size: 14px;
+      border: 1px solid transparent;
+      cursor: pointer;
+      transition: 0.2s ease;
+      white-space: nowrap;
+      font-family: inherit;
+    }
+
+    .btn:hover { transform: translateY(-1px); }
+
+    .btn-primary {
+      background: var(--brand);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(215, 25, 32, 0.25);
+    }
+
+    .btn-primary:hover { background: var(--brand-dark); }
+
+    .btn-outline {
+      background: #fff;
+      color: var(--dark);
+      border-color: var(--border);
+    }
+
+    .btn-outline:hover { border-color: var(--brand); color: var(--brand); }
+
+    .btn-dark {
+      background: var(--ink);
+      color: #fff;
+      box-shadow: 0 8px 20px rgba(17, 24, 39, 0.25);
+    }
+
+    .btn-dark:hover { background: #000; }
+
+    /* Hero */
+    .hero {
+      padding: 72px 0 56px;
+      background:
+        radial-gradient(circle at 85% 10%, rgba(215, 25, 32, 0.10), transparent 32%),
+        radial-gradient(circle at 10% 80%, rgba(17, 24, 39, 0.06), transparent 30%),
+        linear-gradient(180deg, #fff 0%, #f9fafb 100%);
+    }
+
+    .hero-grid {
+      display: grid;
+      grid-template-columns: 1.15fr 0.85fr;
+      gap: 40px;
+      align-items: center;
+    }
+
+    .eyebrow {
+      display: inline-flex;
+      align-items: center;
+      gap: 8px;
+      padding: 7px 12px;
+      border-radius: 999px;
+      background: #fff1f2;
+      color: var(--brand-dark);
+      font-size: 13px;
+      font-weight: 700;
+      border: 1px solid #fecdd3;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 {
+      font-size: clamp(34px, 5vw, 56px);
+      line-height: 1.08;
+      letter-spacing: -0.04em;
+      margin-bottom: 18px;
+    }
+
+    .hero h1 span { color: var(--brand); }
+
+    .hero p {
+      color: var(--muted);
+      font-size: 17px;
+      max-width: 620px;
+      margin-bottom: 26px;
+    }
+
+    .hero-actions {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 12px;
+      margin-bottom: 24px;
+    }
+
+    .trust-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 18px;
+      color: var(--muted);
+      font-size: 13px;
+      font-weight: 600;
+    }
+
+    .trust-row span { display: inline-flex; align-items: center; gap: 6px; }
+
+    .trust-row .dot {
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      background: var(--brand);
+    }
+
+    .hero-card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 24px;
+      padding: 24px;
+      box-shadow: var(--shadow);
+    }
+
+    .hero-card h2 { font-size: 19px; margin-bottom: 6px; }
+    .hero-card p { font-size: 14px; margin-bottom: 18px; }
+
+    .support-option {
+      display: flex;
+      gap: 14px;
+      align-items: flex-start;
+      padding: 14px;
+      border: 1px solid var(--border);
+      border-radius: 14px;
+      margin-bottom: 12px;
+      background: var(--light);
+      color: inherit;
+      font-family: inherit;
+      font-size: inherit;
+      text-align: left;
+      width: 100%;
+      cursor: pointer;
+      transition: 0.2s ease;
+    }
+
+    .support-option:hover { border-color: #fecdd3; background: #fff; }
+
+    .support-icon {
+      width: 42px;
+      height: 42px;
+      flex: 0 0 42px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #fff;
+      color: var(--brand);
+      font-size: 20px;
+      border: 1px solid var(--border);
+    }
+
+    .support-option strong { display: block; font-size: 14px; color: var(--dark); }
+    .support-option small { display: block; color: var(--muted); font-size: 12px; margin-top: 2px; }
+
+    /* Sections */
+    .section { padding: 64px 0; }
+    .section-alt { background: var(--light); }
+
+    .section-head {
+      text-align: center;
+      max-width: 720px;
+      margin: 0 auto 36px;
+    }
+
+    .section-head h2 {
+      font-size: clamp(28px, 4vw, 40px);
+      letter-spacing: -0.03em;
+      margin-bottom: 10px;
+    }
+
+    .section-head p { color: var(--muted); }
+
+    .cards {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+    }
+
+    .card {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      transition: 0.2s ease;
+    }
+
+    .card:hover {
+      transform: translateY(-4px);
+      box-shadow: var(--shadow);
+      border-color: #fecdd3;
+    }
+
+    .card-icon {
+      width: 46px;
+      height: 46px;
+      display: grid;
+      place-items: center;
+      border-radius: 12px;
+      background: #fff1f2;
+      color: var(--brand);
+      font-size: 22px;
+      margin-bottom: 16px;
+    }
+
+    .card h3 { font-size: 18px; margin-bottom: 8px; }
+    .card p { color: var(--muted); font-size: 14px; }
+
+    /* Steps */
+    .steps {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 18px;
+      counter-reset: step;
+    }
+
+    .step {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+      padding: 24px;
+      position: relative;
+    }
+
+    .step::before {
+      counter-increment: step;
+      content: counter(step);
+      width: 38px;
+      height: 38px;
+      display: grid;
+      place-items: center;
+      border-radius: 50%;
+      background: var(--brand);
+      color: #fff;
+      font-weight: 800;
+      margin-bottom: 14px;
+    }
+
+    .step h3 { font-size: 17px; margin-bottom: 6px; }
+    .step p { color: var(--muted); font-size: 14px; }
+
+    /* FAQ */
+    .faq-wrap { max-width: 820px; margin: 0 auto; }
+
+    details {
+      background: #fff;
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 18px 20px;
+      margin-bottom: 12px;
+    }
+
+    details[open] {
+      border-color: #fecdd3;
+      box-shadow: 0 6px 18px rgba(0, 0, 0, 0.04);
+    }
+
+    summary {
+      cursor: pointer;
+      font-weight: 700;
+      list-style: none;
+      display: flex;
+      justify-content: space-between;
+      gap: 16px;
+      align-items: center;
+    }
+
+    summary::-webkit-details-marker { display: none; }
+
+    summary::after {
+      content: "+";
+      color: var(--brand);
+      font-size: 22px;
+      line-height: 1;
+    }
+
+    details[open] summary::after { content: "–"; }
+
+    details p { color: var(--muted); font-size: 14px; margin-top: 10px; }
+
+    /* CTA band */
+    .cta-band {
+      background: linear-gradient(135deg, #111827, #1f2937);
+      color: #fff;
+      border-radius: 24px;
+      padding: 40px;
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      gap: 24px;
+      margin: 20px 0 0;
+    }
+
+    .cta-band h2 {
+      font-size: clamp(24px, 3vw, 34px);
+      letter-spacing: -0.03em;
+      margin-bottom: 8px;
+    }
+
+    .cta-band p { color: #d1d5db; font-size: 15px; }
+
+    /* Footer */
+    footer {
+      padding: 34px 0;
+      border-top: 1px solid var(--border);
+      color: var(--muted);
+      font-size: 13px;
+    }
+
+    .footer-grid {
+      display: flex;
+      justify-content: space-between;
+      gap: 24px;
+      flex-wrap: wrap;
+    }
+
+    .footer-grid a { color: var(--brand); }
+
+    .footer-brand {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      font-weight: 800;
+      font-size: 16px;
+      color: var(--brand);
+      margin-bottom: 8px;
+    }
+
+    .footer-brand svg { width: 28px; height: 28px; }
+
+    .footer-brand .brand-sub {
+      font-size: 14px;
+      color: var(--dark);
+      font-weight: 500;
+    }
+
+    .disclaimer {
+      max-width: 760px;
+      margin-top: 14px;
+      font-size: 12px;
+      line-height: 1.6;
+      color: #9ca3af;
+    }
+
+    /* Mobile sticky actions */
+    .mobile-actions {
+      display: none;
+      position: fixed;
+      bottom: 0;
+      left: 0;
+      right: 0;
+      z-index: 60;
+      padding: 10px 12px;
+      background: rgba(255, 255, 255, 0.96);
+      border-top: 1px solid var(--border);
+      backdrop-filter: blur(10px);
+      gap: 10px;
+    }
+
+    .mobile-actions .btn { flex: 1; }
+
+    /* Responsive */
+    @media (max-width: 900px) {
+      .hero-grid { grid-template-columns: 1fr; }
+      .cards { grid-template-columns: repeat(2, 1fr); }
+      .steps { grid-template-columns: 1fr; }
+      .nav-links { display: none; }
+    }
+
+    @media (max-width: 640px) {
+      .nav-cta .btn-outline { display: none; }
+      .hero { padding: 48px 0 40px; }
+      .cards { grid-template-columns: 1fr; }
+      .cta-band { padding: 28px; flex-direction: column; align-items: flex-start; }
+      .mobile-actions { display: flex; }
+      body { padding-bottom: 76px; }
+      .footer-grid { flex-direction: column; }
+      .brand { font-size: 18px; }
+      .brand-logo { width: 34px; height: 34px; }
+      .brand-sub { font-size: 14px; }
+    }
+  </style>
+</head>
+
+<body>
+  <!-- HEADER -->
+  <header class="site-header">
+    <div class="container nav">
+      <a href="#" class="brand" aria-label="McAfee Support Home">
+        <!-- McAfee-style shield logo (inline SVG) -->
+        <svg class="brand-logo" viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+          <defs>
+            <linearGradient id="mcafeeShieldHeader" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" stop-color="#E8202C"/>
+              <stop offset="1" stop-color="#B8101A"/>
+            </linearGradient>
+          </defs>
+          <path d="M22 2 L3 8 v14 c0 11 8 19 19 22 11 -3 19 -11 19 -22 V8 L22 2 z" fill="url(#mcafeeShieldHeader)"/>
+          <path d="M22 8 L9 12.5 v9 c0 7.5 5 12.5 13 15 8 -2.5 13 -7.5 13 -15 v-9 L22 8 z" fill="#fff" fill-opacity="0.18"/>
+          <text x="22" y="29" text-anchor="middle" fill="#fff"
+                font-family="Arial, Helvetica, sans-serif" font-weight="900"
+                font-size="17" letter-spacing="-1">M</text>
+        </svg>
+        <span class="brand-text">
+          McAfee<span class="brand-sub">Support</span>
+        </span>
+      </a>
+
+      <nav class="nav-links" aria-label="Main navigation">
+        <a href="#services">Services</a>
+        <a href="#how-it-works">How It Works</a>
+        <a href="#faq">FAQ</a>
+      </nav>
+
+      <div class="nav-cta">
+        <button class="btn btn-outline" type="button" onclick="openTawkChat()">💬 Chat</button>
+        <a class="btn btn-primary" href="tel:1-877-671-5604">📞 Call Now</a>
+      </div>
+    </div>
+  </header>
+
+  <!-- HERO -->
+  <main>
+    <section class="hero">
+      <div class="container hero-grid">
+        <div>
+          <div class="eyebrow">● 24/7 Call &amp; Chat Support</div>
+          <h1>McAfee Support for <span>Installation, Activation &amp; Account Help</span></h1>
+          <p>
+            Need help with your subscription, activation, billing, virus removal, or account access?
+            Speak with our support team by phone or start a live chat.
+          </p>
+
+          <div class="hero-actions">
+            <a class="btn btn-primary" href="tel:1-877-671-5604">📞 Call Support</a>
+            <button class="btn btn-dark" type="button" onclick="openTawkChat()">💬 Start Live Chat</button>
+          </div>
+
+          <div class="trust-row">
+            <span><i class="dot"></i> 24/7 Availability</span>
+            <span><i class="dot"></i> Remote Assistance</span>
+            <span><i class="dot"></i> Fast Response</span>
+          </div>
+        </div>
+
+        <aside class="hero-card" aria-label="Support options">
+          <h2>Choose a Support Option</h2>
+          <p>Call or chat — whichever is most convenient for you.</p>
+
+          <a class="support-option" href="tel:+910000000000">
+            <span class="support-icon">📞</span>
+            <span>
+              <strong>Call Support</strong>
+              <small>Instant help from our support team</small>
+            </span>
+          </a>
+
+          <button class="support-option" type="button" onclick="openTawkChat()">
+            <span class="support-icon">💬</span>
+            <span>
+              <strong>Live Chat Support</strong>
+              <small>Start a conversation with our team</small>
+            </span>
+          </button>
+        </aside>
+      </div>
+    </section>
+
+    <!-- SERVICES -->
+    <section class="section" id="services">
+      <div class="container">
+        <div class="section-head">
+          <h2>Support Services</h2>
+          <p>Assistance for the most common McAfee issues.</p>
+        </div>
+
+        <div class="cards">
+          <article class="card">
+            <div class="card-icon">⬇️</div>
+            <h3>Installation Help</h3>
+            <p>Assistance with installing, reinstalling, and resolving McAfee setup errors.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🔑</div>
+            <h3>Activation &amp; Product Key</h3>
+            <p>Help with activation codes, product keys, and subscription activation.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💳</div>
+            <h3>Subscription &amp; Billing</h3>
+            <p>Renewal, auto-renewal, billing questions, and plan changes.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">👤</div>
+            <h3>Account &amp; Login</h3>
+            <p>Account access, password reset, and login-related issues.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">🛡️</div>
+            <h3>Virus Removal</h3>
+            <p>Malware scanning, virus removal, and security settings guidance.</p>
+          </article>
+
+          <article class="card">
+            <div class="card-icon">💻</div>
+            <h3>Device Support</h3>
+            <p>Support for Windows, Mac, Android, and iOS devices.</p>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- HOW IT WORKS -->
+    <section class="section section-alt" id="how-it-works">
+      <div class="container">
+        <div class="section-head">
+          <h2>How It Works</h2>
+          <p>A simple three-step process.</p>
+        </div>
+
+        <div class="steps">
+          <div class="step">
+            <h3>Contact Support</h3>
+            <p>Call us directly or start a live chat using the button above.</p>
+          </div>
+          <div class="step">
+            <h3>Explain Your Issue</h3>
+            <p>Share your problem and the product details with our team.</p>
+          </div>
+          <div class="step">
+            <h3>Get Assistance</h3>
+            <p>Our support team will provide a solution or the next steps.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FAQ -->
+    <section class="section" id="faq">
+      <div class="container">
+        <div class="section-head">
+          <h2>Frequently Asked Questions</h2>
+          <p>Quick answers to common questions.</p>
+        </div>
+
+        <div class="faq-wrap">
+          <details>
+            <summary>Is this the official McAfee support page?</summary>
+            <p>No. This is an independent support landing page and is not affiliated with, endorsed by, or sponsored by McAfee, Inc.</p>
+          </details>
+
+          <details>
+            <summary>How do I contact support?</summary>
+            <p>Use the “Call Now” button to reach us by phone, or click any “Chat” button to start a live conversation.</p>
+          </details>
+
+          <details>
+            <summary>Do you provide remote assistance?</summary>
+            <p>Remote assistance availability depends on the support team. Please mention your requirement during the chat.</p>
+          </details>
+
+          <details>
+            <summary>What are your support hours?</summary>
+            <p>This template uses a 24/7 label. Please update the text to match your actual support hours.</p>
+          </details>
+        </div>
+
+        <div class="cta-band" style="margin-top:36px;">
+          <div>
+            <h2>Need help right now?</h2>
+            <p>Call us or start a live chat — we're here to help.</p>
+          </div>
+          <div class="hero-actions" style="margin:0;">
+            <a class="btn btn-primary" href="tel:1-877-671-5604">📞 Call Now</a>
+            <button class="btn btn-dark" type="button" onclick="openTawkChat()">💬 Chat Now</button>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- FOOTER -->
+  <footer>
+    <div class="container">
+      <div class="footer-grid">
+        <div>
+          <div class="footer-brand">
+            <!-- Same shield logo, footer version -->
+            <svg viewBox="0 0 44 44" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+              <defs>
+                <linearGradient id="mcafeeShieldFooter" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0" stop-color="#E8202C"/>
+                  <stop offset="1" stop-color="#B8101A"/>
+                </linearGradient>
+              </defs>
+              <path d="M22 2 L3 8 v14 c0 11 8 19 19 22 11 -3 19 -11 19 -22 V8 L22 2 z" fill="url(#mcafeeShieldFooter)"/>
+              <path d="M22 8 L9 12.5 v9 c0 7.5 5 12.5 13 15 8 -2.5 13 -7.5 13 -15 v-9 L22 8 z" fill="#fff" fill-opacity="0.18"/>
+              <text x="22" y="29" text-anchor="middle" fill="#fff"
+                    font-family="Arial, Helvetica, sans-serif" font-weight="900"
+                    font-size="17" letter-spacing="-1">M</text>
+            </svg>
+            <span>McAfee <span class="brand-sub">Support</span></span>
+          </div>
+          <div>Phone: <a href="tel:+910000000000">1-877-671-5604</a></div>
+          <div>Chat: 24/7 live chat</div>
+        </div>
+        <div>
+          <a href="#services">Services</a> ·
+          <a href="#faq">FAQ</a> ·
+          <a href="#how-it-works">How It Works</a>
+        </div>
+      </div>
+
+      <p class="disclaimer">
+        Disclaimer: This is an independent support landing page and is not affiliated with,
+        endorsed by, or sponsored by McAfee, Inc. McAfee and related marks are trademarks of
+        their respective owners. For official support, please visit the official McAfee website.
+      </p>
+    </div>
+  </footer>
+
+  <!-- MOBILE STICKY CTA -->
+  <div class="mobile-actions">
+    <a class="btn btn-primary" href="tel:1-877-671-5604">📞 Call</a>
+    <button class="btn btn-dark" type="button" onclick="openTawkChat()">💬 Chat</button>
+  </div>
+
+  <!--Start of Tawk.to Script-->
+<script type="text/javascript">
+var Tawk_API=Tawk_API||{}, Tawk_LoadStart=new Date();
+(function(){
+var s1=document.createElement("script"),s0=document.getElementsByTagName("script")[0];
+s1.async=true;
+s1.src='https://embed.tawk.to/6b0dd78f26152d3cfeb78df0/1k8n142qp';
+s1.charset='UTF-8';
+s1.setAttribute('crossorigin','*');
+s0.parentNode.insertBefore(s1,s0);
+})();
+</script>
+<!--End of Tawk.to Script-->
+</body>
+</html>
